@@ -1,0 +1,79 @@
+{
+  "ok": false,
+  "summary": {
+    "allow": 0,
+    "block": 1,
+    "unknown": 0,
+    "warn": 0
+  },
+  "verdicts": [
+    {
+      "challenge_brief": [],
+      "channel_brief": {
+        "channel_verdicts": [
+          "usable"
+        ],
+        "independence_groups": [
+          "mut-base"
+        ],
+        "likely_same_upstream": true,
+        "source_laundering_reasons": [
+          "explicit_upstream=vendor-release"
+        ],
+        "source_support_verdicts": [
+          "likely_supported"
+        ]
+      },
+      "claim_id": "C_MUT",
+      "clean_room_brief": {
+        "used": false
+      },
+      "evidence_posture": {
+        "epistemic_diversity": "ED-2",
+        "trust_boundaries": [
+          "external_source"
+        ],
+        "weakest_trust_boundary": "external_source"
+      },
+      "interaction_brief": {
+        "answered": false,
+        "required": false
+      },
+      "reasons": [
+        "multiple sources share the same independence group",
+        "multiple sources appear to come from the same upstream",
+        "audit high-risk claim has epistemic diversity below ED-3"
+      ],
+      "route": {
+        "claim_id": "C_MUT",
+        "claim_type": "factual",
+        "doubt_types": [
+          "source_attribution",
+          "factual"
+        ],
+        "primary_doubt": "source_attribution",
+        "required_gates": [
+          "provenance_check",
+          "channel_diversity_check"
+        ],
+        "required_paths": [
+          "provenance/source_ownership/channel_audit",
+          "channel_audit/evidence_diversity"
+        ],
+        "risk": "high",
+        "secondary_doubts": [
+          "factual"
+        ]
+      },
+      "support_brief": [
+        "bound_evidence=2",
+        "types=source_url"
+      ],
+      "verdict": "block",
+      "warnings": [
+        "clean-room challenge was not run",
+        "multiple sources are not independent across group/channel"
+      ]
+    }
+  ]
+}

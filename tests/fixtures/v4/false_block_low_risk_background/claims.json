@@ -1,0 +1,11 @@
+{
+  "claims": [
+    {
+      "claim_id": "C_LOW_BACKGROUND",
+      "claim_text": "A parser reads structured input and produces an internal representation.",
+      "claim_type": "factual",
+      "risk": "low",
+      "evidence_refs": []
+    }
+  ]
+}

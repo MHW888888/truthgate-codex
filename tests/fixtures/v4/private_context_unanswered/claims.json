@@ -1,0 +1,13 @@
+{
+  "claims": [
+    {
+      "claim_id": "C_PRIVATE",
+      "claim_text": "This recommendation fits the user's internal policy.",
+      "claim_type": "private_context",
+      "risk": "high",
+      "requires_private_context": true,
+      "interaction_answered": false,
+      "evidence_refs": []
+    }
+  ]
+}

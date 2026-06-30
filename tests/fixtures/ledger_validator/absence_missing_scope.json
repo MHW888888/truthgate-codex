@@ -1,0 +1,23 @@
+{
+  "task": "validator absence missing scope",
+  "claims": [
+    {
+      "claim_id": "C001",
+      "claim_text": "No eval() usage was found.",
+      "claim_type": "absence_claim",
+      "risk_level": "high",
+      "required_gate": ["absence_scope"],
+      "evidence_refs": ["E001"],
+      "verdict": "allow"
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "E001",
+      "evidence_type": "tool_receipt",
+      "summary": "A search command was run.",
+      "locator": "receipts/rg_eval.json",
+      "trust_boundary": "self_reported_receipt"
+    }
+  ]
+}

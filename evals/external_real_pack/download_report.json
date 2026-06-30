@@ -1,0 +1,155 @@
+{
+  "download_count": 15,
+  "downloads": [
+    {
+      "bytes": 2731,
+      "content_type": "text/plain; charset=utf-8",
+      "final_url": "https://raw.githubusercontent.com/expressjs/express/master/package.json",
+      "runtime_seconds": 0.575,
+      "saved_as": "evals/external_real_pack/repos/001-express-package/package.json",
+      "sha256": "6972b3078d76831f97647343765d4b091ddfb508fc18418b37c108356d0d1d85",
+      "status": 200,
+      "url": "https://raw.githubusercontent.com/expressjs/express/master/package.json"
+    },
+    {
+      "bytes": 6541,
+      "content_type": "text/plain; charset=utf-8",
+      "final_url": "https://raw.githubusercontent.com/pallets/flask/main/pyproject.toml",
+      "runtime_seconds": 0.568,
+      "saved_as": "evals/external_real_pack/repos/002-flask-pyproject/pyproject.toml",
+      "sha256": "b006962b5906885658cc3f600a906d76a659a77b11cadda4c6ab6e9a0b950c2d",
+      "status": 200,
+      "url": "https://raw.githubusercontent.com/pallets/flask/main/pyproject.toml"
+    },
+    {
+      "bytes": 3404,
+      "content_type": "text/plain; charset=utf-8",
+      "final_url": "https://raw.githubusercontent.com/psf/requests/main/pyproject.toml",
+      "runtime_seconds": 0.578,
+      "saved_as": "evals/external_real_pack/repos/003-requests-pyproject/pyproject.toml",
+      "sha256": "345f26b9f691435e39d0eb6f7f4150a390f43175b22f8d61ac95e7f2827f0a77",
+      "status": 200,
+      "url": "https://raw.githubusercontent.com/psf/requests/main/pyproject.toml"
+    },
+    {
+      "bytes": 57018,
+      "content_type": "text/plain; charset=utf-8",
+      "final_url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/master/titanic.csv",
+      "runtime_seconds": 0.738,
+      "saved_as": "evals/external_real_pack/csv/001-titanic/titanic.csv",
+      "sha256": "81787d320d7f7b03df935e91de8bd19e11d45c5bbcab86ef4d4a76dc91b7d4f2",
+      "status": 200,
+      "url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/master/titanic.csv"
+    },
+    {
+      "bytes": 3858,
+      "content_type": "text/plain; charset=utf-8",
+      "final_url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/master/iris.csv",
+      "runtime_seconds": 0.575,
+      "saved_as": "evals/external_real_pack/csv/002-iris/iris.csv",
+      "sha256": "9cc1c345c71bcc9b486b74cbf6063fa66f4bb5e0f603a4b3c3471ec2e5e8e355",
+      "status": 200,
+      "url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/master/iris.csv"
+    },
+    {
+      "bytes": 9729,
+      "content_type": "text/plain; charset=utf-8",
+      "final_url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/master/tips.csv",
+      "runtime_seconds": 1.151,
+      "saved_as": "evals/external_real_pack/csv/003-tips/tips.csv",
+      "sha256": "e54cc4d2ce1bff65d32ca60b3e4b802e06bde1d7e7caf6f796f6bf7370e863b0",
+      "status": 200,
+      "url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/master/tips.csv"
+    },
+    {
+      "bytes": 112865,
+      "content_type": "text/html",
+      "final_url": "https://docs.python.org/3/library/json.html",
+      "runtime_seconds": 0.979,
+      "saved_as": "evals/external_real_pack/research_sources/001-python-json-docs/python-json.html",
+      "sha256": "463518ec9ce119d56917585a4c41f0e9b2fae5f777c833f1ddf0194f0c18e9a2",
+      "status": 200,
+      "url": "https://docs.python.org/3/library/json.html"
+    },
+    {
+      "bytes": 98245,
+      "content_type": "text/html",
+      "final_url": "https://docs.python.org/3/library/csv.html",
+      "runtime_seconds": 0.884,
+      "saved_as": "evals/external_real_pack/research_sources/002-python-csv-docs/python-csv.html",
+      "sha256": "2ca4c39a943652d9b1a8c8d2f00fde35e4997668bb6e6376d4cdc4bee66bf94e",
+      "status": 200,
+      "url": "https://docs.python.org/3/library/csv.html"
+    },
+    {
+      "bytes": 316032,
+      "content_type": "text/html",
+      "final_url": "https://docs.python.org/3/library/sqlite3.html",
+      "runtime_seconds": 1.953,
+      "saved_as": "evals/external_real_pack/research_sources/003-python-sqlite-docs/python-sqlite3.html",
+      "sha256": "48bbd6c7006553c7f000ffcb6508e5fa7c6d6adcbcc83f5d34ee82b78d2fc19b",
+      "status": 200,
+      "url": "https://docs.python.org/3/library/sqlite3.html"
+    },
+    {
+      "bytes": 5637,
+      "content_type": "text/plain; charset=utf-8",
+      "final_url": "https://raw.githubusercontent.com/psf/requests/main/src/requests/__init__.py",
+      "runtime_seconds": 0.558,
+      "saved_as": "evals/external_real_pack/code_change/001-requests-init/__init__.py",
+      "sha256": "80534322a1a3167d8775829ee220a6acf4fe455f3f778c4b8e94bcf7fadfa0b5",
+      "status": 200,
+      "url": "https://raw.githubusercontent.com/psf/requests/main/src/requests/__init__.py"
+    },
+    {
+      "bytes": 2072,
+      "content_type": "text/plain; charset=utf-8",
+      "final_url": "https://raw.githubusercontent.com/pallets/flask/main/src/flask/__init__.py",
+      "runtime_seconds": 0.663,
+      "saved_as": "evals/external_real_pack/code_change/002-flask-init/__init__.py",
+      "sha256": "2daebda4dc29fed5cb36c912a6115a234e9a4b5f9c33fd795e4bfeffd0cc9386",
+      "status": 200,
+      "url": "https://raw.githubusercontent.com/pallets/flask/main/src/flask/__init__.py"
+    },
+    {
+      "bytes": 165,
+      "content_type": "text/plain; charset=utf-8",
+      "final_url": "https://raw.githubusercontent.com/pallets/werkzeug/main/src/werkzeug/__init__.py",
+      "runtime_seconds": 0.588,
+      "saved_as": "evals/external_real_pack/code_change/003-werkzeug-init/__init__.py",
+      "sha256": "09e8cd59f099283689fc59ac859170f1d1608cd025bbaab5e5e73b0f058994cf",
+      "status": 200,
+      "url": "https://raw.githubusercontent.com/pallets/werkzeug/main/src/werkzeug/__init__.py"
+    },
+    {
+      "bytes": 2906,
+      "content_type": "text/plain; charset=utf-8",
+      "final_url": "https://raw.githubusercontent.com/psf/requests/main/README.md",
+      "runtime_seconds": 0.61,
+      "saved_as": "evals/external_real_pack/absence/001-requests-readme/README.md",
+      "sha256": "2a9268c9be5f4dc9abe9105740be7c5234babc3dd2b25eb11ca376c538a0c67b",
+      "status": 200,
+      "url": "https://raw.githubusercontent.com/psf/requests/main/README.md"
+    },
+    {
+      "bytes": 1639,
+      "content_type": "text/plain; charset=utf-8",
+      "final_url": "https://raw.githubusercontent.com/pallets/flask/main/README.md",
+      "runtime_seconds": 0.559,
+      "saved_as": "evals/external_real_pack/absence/002-flask-readme/README.md",
+      "sha256": "1f2de14735b1ee9d3a342fa7c5d5e87b95727276c0a56c8a9d77221f37880602",
+      "status": 200,
+      "url": "https://raw.githubusercontent.com/pallets/flask/main/README.md"
+    },
+    {
+      "bytes": 10165,
+      "content_type": "text/plain; charset=utf-8",
+      "final_url": "https://raw.githubusercontent.com/expressjs/express/master/Readme.md",
+      "runtime_seconds": 0.598,
+      "saved_as": "evals/external_real_pack/absence/003-express-readme/README.md",
+      "sha256": "985729d9af0fa6acf57896bd682f789b1ba0415a521da428b3b21f1e525df9ea",
+      "status": 200,
+      "url": "https://raw.githubusercontent.com/expressjs/express/master/Readme.md"
+    }
+  ]
+}

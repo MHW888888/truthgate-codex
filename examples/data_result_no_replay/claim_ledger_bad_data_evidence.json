@@ -1,0 +1,23 @@
+{
+  "task": "data result without replay demo",
+  "claims": [
+    {
+      "claim_id": "C001",
+      "claim_text": "The CSV has no duplicate rows.",
+      "claim_type": "data_result",
+      "risk_level": "high",
+      "required_gate": ["data_profile", "replay"],
+      "evidence_refs": ["E001"],
+      "verdict": "allow"
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "E001",
+      "evidence_type": "source_url",
+      "summary": "Dataset download URL.",
+      "locator": "https://example.com/data.csv",
+      "trust_boundary": "external_source"
+    }
+  ]
+}

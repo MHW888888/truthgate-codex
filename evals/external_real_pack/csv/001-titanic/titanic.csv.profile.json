@@ -1,0 +1,42 @@
+{
+  "category_column": "class",
+  "columns": [
+    "survived",
+    "pclass",
+    "sex",
+    "age",
+    "sibsp",
+    "parch",
+    "fare",
+    "embarked",
+    "class",
+    "who",
+    "adult_male",
+    "deck",
+    "embark_town",
+    "alive",
+    "alone"
+  ],
+  "file": "titanic.csv",
+  "null_counts": {
+    "adult_male": 0,
+    "age": 177,
+    "alive": 0,
+    "alone": 0,
+    "class": 0,
+    "deck": 688,
+    "embark_town": 2,
+    "embarked": 2,
+    "fare": 0,
+    "parch": 0,
+    "pclass": 0,
+    "sex": 0,
+    "sibsp": 0,
+    "survived": 0,
+    "who": 0
+  },
+  "row_count": 891,
+  "sha256": "81787d320d7f7b03df935e91de8bd19e11d45c5bbcab86ef4d4a76dc91b7d4f2",
+  "top_category": "Third",
+  "top_category_count": 491
+}

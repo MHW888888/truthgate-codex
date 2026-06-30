@@ -1,0 +1,12 @@
+{
+  "claims": [
+    {
+      "claim_id": "C_MIX",
+      "claim_text": "According to the official docs and the test receipt, API v2.1 supports batch mode.",
+      "claim_type": "code_behavior",
+      "risk": "high",
+      "task_profile": "code",
+      "evidence_refs": ["R_MIX_TEST", "E_MIX_DOCS"]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+id,plan,churn
+1,starter,false
+2,starter,
+3,enterprise,true
+4,starter,false
+5,pro,true
+6,starter,
+7,pro,false
+8,enterprise,false

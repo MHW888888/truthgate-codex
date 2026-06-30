@@ -1,0 +1,7 @@
+interface:
+  display_name: "Anti-Hallucination Truth Gate"
+  short_description: "Audit risky claims with evidence-bound sidecar checks."
+  default_prompt: "Use $anti-hallucination-truth-gate as an audit sidecar: route doubtful claims, validate evidence bindings, lint softened high-risk wording, and block unsupported high-risk conclusions before finalizing."
+
+policy:
+  allow_implicit_invocation: true

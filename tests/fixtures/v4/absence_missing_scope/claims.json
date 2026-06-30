@@ -1,0 +1,11 @@
+{
+  "claims": [
+    {
+      "claim_id": "C_ABS_BAD",
+      "claim_text": "No eval() usage was found.",
+      "claim_type": "absence",
+      "risk": "high",
+      "evidence_refs": ["R_SEARCH"]
+    }
+  ]
+}

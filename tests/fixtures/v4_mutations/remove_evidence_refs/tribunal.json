@@ -1,0 +1,61 @@
+{
+  "ok": false,
+  "summary": {
+    "allow": 0,
+    "block": 1,
+    "unknown": 0,
+    "warn": 0
+  },
+  "verdicts": [
+    {
+      "challenge_brief": [],
+      "channel_brief": {
+        "channel_verdicts": [],
+        "independence_groups": [],
+        "likely_same_upstream": false,
+        "source_laundering_reasons": [],
+        "source_support_verdicts": []
+      },
+      "claim_id": "C_MUT",
+      "clean_room_brief": {
+        "used": false
+      },
+      "evidence_posture": {
+        "epistemic_diversity": "ED-0",
+        "trust_boundaries": [],
+        "weakest_trust_boundary": null
+      },
+      "interaction_brief": {
+        "answered": false,
+        "required": false
+      },
+      "reasons": [
+        "high-risk claim without bound evidence",
+        "code_behavior lacks executable evidence or explicit file observation",
+        "audit high-risk claim has epistemic diversity below ED-3"
+      ],
+      "route": {
+        "claim_id": "C_MUT",
+        "claim_type": "code_behavior",
+        "doubt_types": [
+          "code_behavior"
+        ],
+        "primary_doubt": "code_behavior",
+        "required_gates": [
+          "test_or_typecheck_or_file_observation"
+        ],
+        "required_paths": [
+          "test/typecheck/lint/file_observation"
+        ],
+        "risk": "high",
+        "secondary_doubts": []
+      },
+      "support_brief": [],
+      "verdict": "block",
+      "warnings": [
+        "clean-room challenge was not run",
+        "no evidence"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "claims": [
+    {
+      "claim_id": "C_MUT",
+      "claim_text": "The current version supports legacy mode.",
+      "claim_type": "freshness_sensitive",
+      "evidence_refs": [
+        "E_MUT"
+      ],
+      "final_allowed": true,
+      "risk": "high",
+      "risk_level": "high",
+      "verdict": "allow"
+    }
+  ],
+  "evidence": [
+    {
+      "channel_type": "internal_file",
+      "channel_verdict": "usable",
+      "evidence_id": "E_MUT",
+      "evidence_type": "source_url",
+      "independence_group": "mut-base",
+      "locator": "synthetic",
+      "published_at": "2024-01-01",
+      "source_support_verdict": "contradiction",
+      "summary": "Synthetic mutation evidence.",
+      "trust_boundary": "external_source"
+    }
+  ],
+  "task": "stale_source_marked_current"
+}

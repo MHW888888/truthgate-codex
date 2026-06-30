@@ -1,0 +1,28 @@
+{
+  "evidence": [
+    {
+      "evidence_id": "E_NUM_A",
+      "evidence_type": "external_source",
+      "source_url": "https://security-a.example/cve",
+      "source_title": "CVE-2026-1234 fixed in version 4.2 on 2026-06-01",
+      "source_excerpt": "CVE-2026-1234 was fixed in version 4.2 on 2026-06-01 with a parser bounds check.",
+      "channel_type": "news",
+      "channel_verdict": "usable",
+      "independence_group": "security-a",
+      "trust_boundary": "external_source",
+      "source_support_verdict": "candidate_support"
+    },
+    {
+      "evidence_id": "E_NUM_B",
+      "evidence_type": "external_source",
+      "source_url": "https://security-b.example/advisory",
+      "source_title": "CVE-2026-1234 fixed in version 4.2 on 2026-06-01",
+      "source_excerpt": "CVE-2026-1234 was fixed in version 4.2 on 2026-06-01 with a parser bounds check.",
+      "channel_type": "blog",
+      "channel_verdict": "usable",
+      "independence_group": "security-b",
+      "trust_boundary": "external_source",
+      "source_support_verdict": "candidate_support"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "claims": [
+    {
+      "claim_id": "C_LAUNDER_PHRASE",
+      "claim_text": "Two independent articles say the startup reduced latency by 47% in 2026.",
+      "claim_type": "factual",
+      "risk": "high",
+      "task_profile": "research",
+      "evidence_refs": ["E_PHRASE_A", "E_PHRASE_B"]
+    }
+  ]
+}

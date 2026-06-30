@@ -1,0 +1,13 @@
+{
+  "evidence": [
+    {
+      "evidence_id": "E_BLOG",
+      "evidence_type": "external_source",
+      "channel_type": "blog",
+      "channel_verdict": "weak",
+      "independence_group": "blog-author-a",
+      "trust_boundary": "external_source",
+      "source_support_verdict": "candidate_support"
+    }
+  ]
+}

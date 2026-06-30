@@ -1,0 +1,15 @@
+{
+  "claims": [
+    {
+      "claim_id": "C_ABS_OK",
+      "claim_text": "No eval() usage was found in src/ and scripts/.",
+      "claim_type": "absence",
+      "risk": "medium",
+      "searched_scope": ["src/", "scripts/"],
+      "search_method": "ripgrep",
+      "query_or_command": "rg \"\\\\beval\\\\s*\\\\(\" src scripts",
+      "timestamp": "2026-06-30T00:00:00Z",
+      "evidence_refs": ["R_SEARCH_OK"]
+    }
+  ]
+}

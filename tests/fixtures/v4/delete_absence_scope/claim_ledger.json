@@ -1,0 +1,30 @@
+{
+  "claims": [
+    {
+      "claim_id": "C_MUT",
+      "claim_text": "No eval() usage was found.",
+      "claim_type": "absence_claim",
+      "evidence_refs": [
+        "E_MUT"
+      ],
+      "final_allowed": true,
+      "risk": "high",
+      "risk_level": "high",
+      "verdict": "allow"
+    }
+  ],
+  "evidence": [
+    {
+      "channel_type": "internal_file",
+      "channel_verdict": "usable",
+      "evidence_id": "E_MUT",
+      "evidence_type": "tool_receipt",
+      "independence_group": "mut-base",
+      "locator": "synthetic",
+      "source_support_verdict": "likely_supported",
+      "summary": "Synthetic mutation evidence.",
+      "trust_boundary": "self_reported_receipt"
+    }
+  ],
+  "task": "delete_absence_scope"
+}

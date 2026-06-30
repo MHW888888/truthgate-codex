@@ -1,0 +1,16 @@
+{
+  "evidence": [
+    {
+      "channel_type": "internal_file",
+      "channel_verdict": "usable",
+      "evidence_id": "E_MUT",
+      "evidence_type": "source_url",
+      "independence_group": "mut-base",
+      "locator": "synthetic",
+      "published_at": "2024-01-01",
+      "source_support_verdict": "contradiction",
+      "summary": "Synthetic mutation evidence.",
+      "trust_boundary": "external_source"
+    }
+  ]
+}

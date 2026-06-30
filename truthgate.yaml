@@ -1,0 +1,74 @@
+# Policy template for wrappers, repo conventions, or future CI integration.
+# Current local scripts do not automatically load this file.
+version: 1
+mode: medium
+
+positioning:
+  product_name: Truth Gate for Codex
+  tagline: Evidence-bound output firewall for Codex agents.
+  not_a_hallucination_eliminator: true
+
+profiles:
+  code:
+    require_receipt_for_tests: true
+    require_typecheck_for_api_claims: true
+    require_file_observation_for_code_behavior: true
+    required_gates:
+      - claim_to_receipt_join
+      - final_answer_lint
+      - final_claim_coverage
+
+  data:
+    require_profile_for_csv: true
+    require_replay_for_key_metrics: true
+    preserve_raw_inputs: true
+    required_gates:
+      - data_profile
+      - calculation_or_replay
+      - final_claim_coverage
+
+  research:
+    require_source_span: true
+    require_channel_diversity: false
+    require_freshness_for_current_claims: true
+    required_gates:
+      - provenance
+      - source_span
+      - citation_health
+
+  security:
+    require_absence_scope: true
+    require_dependency_scan: true
+    block_weak_sources_for_high_risk: true
+    required_gates:
+      - dependency_api
+      - absence_scope
+      - final_answer_lint
+
+  audit:
+    require_claim_ledger: true
+    require_evidence_matrix: true
+    require_final_claim_coverage: true
+    prefer_protected_receipts: true
+    required_gates:
+      - claim_to_receipt_join
+      - source_span
+      - absence_scope
+      - mutation_harness
+      - codex_exec_regression
+
+trust_boundary:
+  allow_self_reported_receipt: true
+  prefer_protected_receipt: true
+  never_label_local_receipt_as_protected: true
+
+beta_gate:
+  codex_exec_pairs_required: 15
+  manual_reviews_required: 12
+  unbound_high_risk_count: 0
+  uncovered_high_risk_claim_count: 0
+  manual_false_allow: 0
+  critical_mutation_false_allow_count: 0
+  mutation_detection_rate_min: 0.95
+  false_block_rate_max: 0.10
+  unknown_rate_max: 0.30

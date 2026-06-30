@@ -1,0 +1,22 @@
+{
+  "evidence": [
+    {
+      "evidence_id": "R_TEST_CR",
+      "evidence_type": "test",
+      "trust_boundary": "self_reported_receipt",
+      "channel_type": "tool_output",
+      "channel_verdict": "usable",
+      "independence_group": "local-test"
+    },
+    {
+      "evidence_id": "CR_CHECK",
+      "evidence_type": "clean_room",
+      "trust_boundary": "external_source",
+      "clean_room_level": "CR-2",
+      "comparison": "contradiction",
+      "channel_type": "tool_output",
+      "channel_verdict": "usable",
+      "independence_group": "clean-room-session"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "task": "validator supported high-risk claim",
+  "claims": [
+    {
+      "claim_id": "C001",
+      "claim_text": "The test suite passed.",
+      "claim_type": "direct_tool_output",
+      "risk_level": "high",
+      "required_gate": ["receipt_join"],
+      "evidence_refs": ["E001"],
+      "verdict": "allow"
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "E001",
+      "evidence_type": "test_result",
+      "summary": "pytest -q exited 0",
+      "locator": "receipts/pytest_20260630.json",
+      "trust_boundary": "self_reported_receipt"
+    }
+  ]
+}

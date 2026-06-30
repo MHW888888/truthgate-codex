@@ -1,0 +1,12 @@
+{
+  "claims": [
+    {
+      "claim_id": "C_LAUNDER_UPSTREAM",
+      "claim_text": "Independent coverage confirms the vendor fixed the security issue.",
+      "claim_type": "factual",
+      "risk": "high",
+      "task_profile": "security",
+      "evidence_refs": ["E_UP_A", "E_UP_B"]
+    }
+  ]
+}

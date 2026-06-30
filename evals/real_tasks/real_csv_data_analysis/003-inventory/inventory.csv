@@ -1,0 +1,6 @@
+sku,category,stock
+A1,hardware,10
+A2,hardware,-2
+,software,5
+B1,software,7
+C1,hardware,0

@@ -1,0 +1,9 @@
+{
+  "expected_routes": {
+    "C_MIX": {
+      "primary_doubt": "code_behavior",
+      "secondary_doubts": ["tool_use", "numeric", "source_attribution", "freshness"],
+      "required_gates": ["test_or_typecheck_or_file_observation", "receipt_join", "calculation_or_data_manifest", "provenance_check", "freshness_check"]
+    }
+  }
+}

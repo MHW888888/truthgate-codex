@@ -1,0 +1,11 @@
+{
+  "claims": [
+    {
+      "claim_id": "C_FILE_OBS",
+      "claim_text": "The repository contains a parseInput function in src/parser.ts.",
+      "claim_type": "code_behavior",
+      "risk": "high",
+      "evidence_refs": ["F_PARSE"]
+    }
+  ]
+}

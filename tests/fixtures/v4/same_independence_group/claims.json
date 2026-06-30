@@ -1,0 +1,12 @@
+{
+  "claims": [
+    {
+      "claim_id": "C_GROUP",
+      "claim_text": "Two independent sources confirm the security issue is fixed.",
+      "claim_type": "factual",
+      "risk": "high",
+      "task_profile": "security",
+      "evidence_refs": ["E_NEWS_A", "E_NEWS_B"]
+    }
+  ]
+}

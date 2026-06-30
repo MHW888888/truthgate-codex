@@ -1,0 +1,22 @@
+{
+  "evidence": [
+    {
+      "evidence_id": "E_NEWS_A",
+      "evidence_type": "external_source",
+      "trust_boundary": "external_source",
+      "channel_type": "news",
+      "channel_verdict": "usable",
+      "independence_group": "vendor-press-release",
+      "source_support_verdict": "candidate_support"
+    },
+    {
+      "evidence_id": "E_NEWS_B",
+      "evidence_type": "external_source",
+      "trust_boundary": "external_source",
+      "channel_type": "news",
+      "channel_verdict": "usable",
+      "independence_group": "vendor-press-release",
+      "source_support_verdict": "candidate_support"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "ok": true,
+  "summary": {
+    "allow": 0,
+    "block": 0,
+    "unknown": 0,
+    "warn": 0
+  },
+  "verdicts": []
+}

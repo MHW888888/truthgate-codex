@@ -1,0 +1,11 @@
+{
+  "claims": [
+    {
+      "claim_id": "C_TEST_EXIT0",
+      "claim_text": "The smoke test exited with code 0.",
+      "claim_type": "tool_result",
+      "risk": "high",
+      "evidence_refs": ["R_EXIT0"]
+    }
+  ]
+}

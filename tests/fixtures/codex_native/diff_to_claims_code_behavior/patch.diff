@@ -1,0 +1,10 @@
+diff --git a/src/client.py b/src/client.py
+index 1111111..2222222 100644
+--- a/src/client.py
++++ b/src/client.py
+@@ -10,6 +10,9 @@ def request_with_retry(session, url):
+     response = session.get(url)
++    if response.status_code == 429:
++        time.sleep(1)
++        return session.get(url)
+     return response

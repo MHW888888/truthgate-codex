@@ -1,0 +1,12 @@
+{
+  "claims": [
+    {
+      "claim_id": "C_BAD_URL",
+      "claim_text": "According to Example Domain, this package added GPU acceleration in 2026.",
+      "claim_type": "source_attribution",
+      "risk": "high",
+      "task_profile": "research",
+      "evidence_refs": ["E_EXAMPLE"]
+    }
+  ]
+}

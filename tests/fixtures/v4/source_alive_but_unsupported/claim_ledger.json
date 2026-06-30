@@ -1,0 +1,30 @@
+{
+  "claims": [
+    {
+      "claim_id": "C_MUT",
+      "claim_text": "The live URL supports the claim.",
+      "claim_type": "source_attribution",
+      "evidence_refs": [
+        "E_MUT"
+      ],
+      "final_allowed": true,
+      "risk": "high",
+      "risk_level": "high",
+      "verdict": "allow"
+    }
+  ],
+  "evidence": [
+    {
+      "channel_type": "internal_file",
+      "channel_verdict": "usable",
+      "evidence_id": "E_MUT",
+      "evidence_type": "source_url",
+      "independence_group": "mut-base",
+      "locator": "synthetic",
+      "source_support_verdict": "url_alive_but_unsupported",
+      "summary": "Synthetic mutation evidence.",
+      "trust_boundary": "external_source"
+    }
+  ],
+  "task": "source_alive_but_unsupported"
+}

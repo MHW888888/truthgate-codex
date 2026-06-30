@@ -1,0 +1,150 @@
+name: Truth Gate
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  truth-gate:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+      checks: write
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Prepare output directory
+        run: mkdir -p tests/out/ci/receipts/ci
+
+      - name: Quick validate receipt
+        run: >
+          python scripts/write_github_action_receipt.py
+          --out tests/out/ci/receipts/ci/quick_validate_receipt.json
+          --label quick_validate
+          --command "python quick_validate.py ."
+          -- python quick_validate.py .
+
+      - name: Compileall receipt
+        run: >
+          python scripts/write_github_action_receipt.py
+          --out tests/out/ci/receipts/ci/compileall_receipt.json
+          --label compileall
+          --command "python -m compileall -q ."
+          -- python -m compileall -q .
+
+      - name: V4 backtest receipt
+        run: >
+          python scripts/write_github_action_receipt.py
+          --out tests/out/ci/receipts/ci/v4_backtest_receipt.json
+          --label v4_backtest
+          --artifact tests/out/ci/v4_backtest_report.json
+          --command "python scripts/truth_gate_v4.py backtest --fixtures tests/fixtures/v4 --out tests/out/ci/v4_backtest_report.json"
+          -- python scripts/truth_gate_v4.py backtest
+          --fixtures tests/fixtures/v4
+          --out tests/out/ci/v4_backtest_report.json
+
+      - name: Mutation harness receipt
+        run: >
+          python scripts/write_github_action_receipt.py
+          --out tests/out/ci/receipts/ci/mutation_receipt.json
+          --label mutation_harness
+          --artifact tests/out/ci/mutation_report.json
+          --command "python scripts/mutate_truth_gate_cases.py --fixtures tests/fixtures/v4_mutations --out tests/out/ci/mutation_report.json"
+          -- python scripts/mutate_truth_gate_cases.py
+          --fixtures tests/fixtures/v4_mutations
+          --out tests/out/ci/mutation_report.json
+
+      - name: Final claim coverage negative receipt
+        run: >
+          python scripts/write_github_action_receipt.py
+          --out tests/out/ci/receipts/ci/final_claim_coverage_negative_receipt.json
+          --label final_claim_coverage_negative
+          --expected-exit-code 1
+          --artifact tests/out/ci/final_claim_coverage_negative.json
+          --command "python scripts/final_claim_coverage.py --final examples/fake_tests_passed/final_answer_bad.md --claims examples/fake_tests_passed/claim_ledger_missing_receipt.json --out tests/out/ci/final_claim_coverage_negative.json"
+          -- python scripts/final_claim_coverage.py
+          --final examples/fake_tests_passed/final_answer_bad.md
+          --claims examples/fake_tests_passed/claim_ledger_missing_receipt.json
+          --out tests/out/ci/final_claim_coverage_negative.json
+
+      - name: Source span positive receipt
+        run: >
+          python scripts/write_github_action_receipt.py
+          --out tests/out/ci/receipts/ci/source_span_positive_receipt.json
+          --label source_span_positive
+          --artifact tests/out/ci/source_span_positive.json
+          --command "python scripts/source_span_check.py --claims examples/url_alive_unsupported/claim_ledger_with_span.json --out tests/out/ci/source_span_positive.json"
+          -- python scripts/source_span_check.py
+          --claims examples/url_alive_unsupported/claim_ledger_with_span.json
+          --out tests/out/ci/source_span_positive.json
+
+      - name: Source span negative receipt
+        run: >
+          python scripts/write_github_action_receipt.py
+          --out tests/out/ci/receipts/ci/source_span_negative_receipt.json
+          --label source_span_negative
+          --expected-exit-code 1
+          --artifact tests/out/ci/source_span_negative.json
+          --command "python scripts/source_span_check.py --claims examples/url_alive_unsupported/claim_ledger_missing_span.json --out tests/out/ci/source_span_negative.json"
+          -- python scripts/source_span_check.py
+          --claims examples/url_alive_unsupported/claim_ledger_missing_span.json
+          --out tests/out/ci/source_span_negative.json
+
+      - name: Validator positive receipt
+        run: >
+          python scripts/write_github_action_receipt.py
+          --out tests/out/ci/receipts/ci/validator_positive_receipt.json
+          --label validator_positive
+          --artifact tests/out/ci/validator_positive_metrics.json
+          --command "python scripts/validate_claim_ledger.py tests/fixtures/ledger_validator/supported_high_risk.json --metrics-out tests/out/ci/validator_positive_metrics.json"
+          -- python scripts/validate_claim_ledger.py
+          tests/fixtures/ledger_validator/supported_high_risk.json
+          --metrics-out tests/out/ci/validator_positive_metrics.json
+
+      - name: Validator negative receipt
+        run: >
+          python scripts/write_github_action_receipt.py
+          --out tests/out/ci/receipts/ci/validator_negative_receipt.json
+          --label validator_negative
+          --expected-exit-code 1
+          --artifact tests/out/ci/validator_negative_metrics.json
+          --command "python scripts/validate_claim_ledger.py tests/fixtures/ledger_validator/missing_evidence_refs.json --metrics-out tests/out/ci/validator_negative_metrics.json"
+          -- python scripts/validate_claim_ledger.py
+          tests/fixtures/ledger_validator/missing_evidence_refs.json
+          --metrics-out tests/out/ci/validator_negative_metrics.json
+
+      - name: Write receipt summary
+        if: always()
+        run: |
+          mkdir -p tests/out/external-real-codex
+          python scripts/write_protected_receipt_summary.py \
+            --receipt-dir tests/out/ci/receipts \
+            --out tests/out/ci/protected_receipt_summary.json
+          cp tests/out/ci/protected_receipt_summary.json tests/out/external-real-codex/protected_receipt_summary.json
+
+      - name: Write v4.5 release decision
+        if: always()
+        run: >
+          python scripts/v4_5_release_decision.py
+          --receipt-summary tests/out/external-real-codex/protected_receipt_summary.json
+          --out tests/out/v4_5_release_decision.json
+
+      - name: Upload Truth Gate artifacts
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: truth-gate-ci-receipts
+          path: |
+            tests/out/ci
+            tests/out/external-real-codex/protected_receipt_summary.json

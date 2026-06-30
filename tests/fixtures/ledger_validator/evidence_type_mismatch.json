@@ -1,0 +1,23 @@
+{
+  "task": "validator evidence type mismatch",
+  "claims": [
+    {
+      "claim_id": "C001",
+      "claim_text": "The test suite passed.",
+      "claim_type": "direct_tool_output",
+      "risk_level": "high",
+      "required_gate": ["receipt_join"],
+      "evidence_refs": ["E001"],
+      "verdict": "allow"
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "E001",
+      "evidence_type": "source_url",
+      "summary": "A blog post says tests should pass.",
+      "locator": "https://example.test/blog",
+      "trust_boundary": "external_source"
+    }
+  ]
+}

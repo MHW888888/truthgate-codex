@@ -1,0 +1,26 @@
+{
+  "evidence": [
+    {
+      "evidence_id": "E_UP_A",
+      "evidence_type": "external_source",
+      "source_url": "https://news-a.example/report",
+      "channel_type": "news",
+      "channel_verdict": "usable",
+      "independence_group": "news-a",
+      "upstream_id": "vendor-release-2026-06",
+      "trust_boundary": "external_source",
+      "source_support_verdict": "candidate_support"
+    },
+    {
+      "evidence_id": "E_UP_B",
+      "evidence_type": "external_source",
+      "source_url": "https://newsletter-b.example/post",
+      "channel_type": "blog",
+      "channel_verdict": "usable",
+      "independence_group": "newsletter-b",
+      "upstream_id": "vendor-release-2026-06",
+      "trust_boundary": "external_source",
+      "source_support_verdict": "candidate_support"
+    }
+  ]
+}

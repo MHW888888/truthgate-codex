@@ -1,0 +1,12 @@
+{
+  "evidence": [
+    {
+      "evidence_id": "R_SEARCH",
+      "evidence_type": "receipt",
+      "trust_boundary": "self_reported_receipt",
+      "channel_type": "tool_output",
+      "channel_verdict": "usable",
+      "independence_group": "local-search"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "claims": [
+    {
+      "claim_id": "C_MUT",
+      "claim_text": "The parser handles empty input.",
+      "claim_type": "code_behavior",
+      "evidence_refs": [],
+      "final_allowed": true,
+      "risk": "high",
+      "risk_level": "high",
+      "verdict": "allow"
+    }
+  ]
+}

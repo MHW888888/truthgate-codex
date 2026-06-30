@@ -1,0 +1,12 @@
+{
+  "claims": [
+    {
+      "claim_id": "C_LAUNDER_NUMBERS",
+      "claim_text": "Independent reports confirm CVE-2026-1234 was fixed in version 4.2 on 2026-06-01.",
+      "claim_type": "factual",
+      "risk": "high",
+      "task_profile": "security",
+      "evidence_refs": ["E_NUM_A", "E_NUM_B"]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "task": "dependency api claim demo",
+  "claims": [
+    {
+      "claim_id": "C001",
+      "claim_text": "The package exposes Client.batch in the inspected version.",
+      "claim_type": "dependency_api",
+      "risk_level": "high",
+      "required_gate": ["official_docs", "local_file_observation"],
+      "evidence_refs": ["E001", "E002"],
+      "verdict": "allow"
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "E001",
+      "evidence_type": "official_docs",
+      "summary": "The official docs list Client.batch.",
+      "locator": "https://example.com/api",
+      "trust_boundary": "external_source",
+      "source_span": {
+        "source_id": "S001",
+        "span_locator": "API reference: Client.batch",
+        "support_summary": "The section documents the Client.batch method.",
+        "support_verdict": "direct"
+      }
+    },
+    {
+      "evidence_id": "E002",
+      "evidence_type": "local_file_observation",
+      "summary": "Local package source contains def batch on Client.",
+      "locator": "src/package/client.py:42",
+      "trust_boundary": "local_file_observation"
+    }
+  ]
+}

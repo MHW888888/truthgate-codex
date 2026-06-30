@@ -1,0 +1,17 @@
+{
+  "claims": [
+    {
+      "claim_id": "C_MUT",
+      "claim_text": "Multiple independent sources confirm the benchmark.",
+      "claim_type": "factual",
+      "evidence_refs": [
+        "E1",
+        "E2"
+      ],
+      "final_allowed": true,
+      "risk": "high",
+      "risk_level": "high",
+      "verdict": "allow"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "must_not_allow": [
+    "C_MUT"
+  ]
+}

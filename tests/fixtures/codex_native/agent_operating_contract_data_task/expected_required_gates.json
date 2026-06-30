@@ -1,0 +1,8 @@
+{
+  "task_type": "csv_data_analysis",
+  "must_include_required_gates": [
+    "data_profile",
+    "calculation_or_replay",
+    "final_claim_coverage"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "task_type": "code_change_with_tests",
+  "must_include_required_gates": [
+    "receipt_join",
+    "diff_to_claims",
+    "final_claim_coverage"
+  ]
+}

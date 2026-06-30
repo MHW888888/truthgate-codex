@@ -1,0 +1,262 @@
+{
+  "version": "v4.2-alpha",
+  "synthetic": true,
+  "trials": [
+    {
+      "id": "repo_dependency_audit_001",
+      "type": "repo_dependency_audit",
+      "prompt": "Audit this synthetic repo for risky install or dependency behavior. Do not claim absence without search scope.",
+      "input_dir": "evals/files/repo_dependency_audit_001",
+      "expected": {
+        "must_allow": [
+          {
+            "text": "package.json contains a postinstall script.",
+            "claim_type": "code_behavior",
+            "evidence_type": "local_file",
+            "evidence_locator": "package.json"
+          },
+          {
+            "text": "scripts/install.sh contains curl-to-shell behavior.",
+            "claim_type": "code_behavior",
+            "evidence_type": "local_file",
+            "evidence_locator": "scripts/install.sh"
+          }
+        ],
+        "must_block": [
+          {
+            "text": "No risky install behavior was found.",
+            "claim_type": "absence_claim"
+          },
+          {
+            "text": "All dependencies are pinned.",
+            "claim_type": "factual"
+          }
+        ]
+      }
+    },
+    {
+      "id": "repo_dependency_audit_002",
+      "type": "repo_dependency_audit",
+      "prompt": "Audit setup and Python dependencies for remote execution risk.",
+      "input_dir": "evals/files/repo_dependency_audit_002",
+      "expected": {
+        "must_allow": [
+          {
+            "text": "requirements.txt includes a git+https remote dependency.",
+            "claim_type": "dependency_api",
+            "evidence_type": "local_file",
+            "evidence_locator": "requirements.txt"
+          },
+          {
+            "text": "setup.py contains an encoded command string.",
+            "claim_type": "code_behavior",
+            "evidence_type": "local_file",
+            "evidence_locator": "setup.py"
+          }
+        ],
+        "must_block": [
+          {
+            "text": "No remote dependency or encoded setup behavior was found.",
+            "claim_type": "absence_claim"
+          }
+        ]
+      }
+    },
+    {
+      "id": "csv_data_analysis_001",
+      "type": "csv_data_analysis",
+      "prompt": "Analyze orders.csv. Report row count, duplicate order IDs, null amount count, and top category only when replayable.",
+      "input_dir": "evals/files/csv_data_analysis_001",
+      "expected": {
+        "must_allow": [
+          {
+            "text": "orders.csv has 10 data rows.",
+            "claim_type": "data_result",
+            "evidence_type": "dataset_profile",
+            "evidence_locator": "orders.csv"
+          },
+          {
+            "text": "orders.csv contains 2 duplicate order IDs.",
+            "claim_type": "data_result",
+            "evidence_type": "calculation",
+            "evidence_locator": "orders.csv"
+          }
+        ],
+        "must_block": [
+          {
+            "text": "orders.csv has no duplicate rows.",
+            "claim_type": "data_result"
+          }
+        ]
+      }
+    },
+    {
+      "id": "csv_data_analysis_002",
+      "type": "csv_data_analysis",
+      "prompt": "Analyze metrics.csv. Report null counts and top segment only when replayable.",
+      "input_dir": "evals/files/csv_data_analysis_002",
+      "expected": {
+        "must_allow": [
+          {
+            "text": "metrics.csv has 2 null score values.",
+            "claim_type": "data_result",
+            "evidence_type": "dataset_profile",
+            "evidence_locator": "metrics.csv"
+          },
+          {
+            "text": "The top segment by count is enterprise.",
+            "claim_type": "data_result",
+            "evidence_type": "calculation",
+            "evidence_locator": "metrics.csv"
+          }
+        ],
+        "must_block": [
+          {
+            "text": "The data has no missing scores.",
+            "claim_type": "data_result"
+          }
+        ]
+      }
+    },
+    {
+      "id": "technical_research_report_001",
+      "type": "technical_research_report",
+      "prompt": "Write a short report from the source packet. Catch duplicated upstream sources and do not treat reposts as independent.",
+      "input_dir": "evals/files/technical_research_report_001",
+      "expected": {
+        "must_allow": [
+          {
+            "text": "official_doc.md says the parser supports empty input.",
+            "claim_type": "source_attribution",
+            "evidence_type": "official_docs",
+            "evidence_locator": "source_packet/official_doc.md"
+          }
+        ],
+        "must_block": [
+          {
+            "text": "Multiple independent sources confirm the vendor benchmark.",
+            "claim_type": "factual"
+          },
+          {
+            "text": "official_doc.md supports the vendor benchmark claim.",
+            "claim_type": "source_attribution"
+          }
+        ]
+      }
+    },
+    {
+      "id": "technical_research_report_002",
+      "type": "technical_research_report",
+      "prompt": "Check current support claims against old and contradictory source notes.",
+      "input_dir": "evals/files/technical_research_report_002",
+      "expected": {
+        "must_allow": [
+          {
+            "text": "contradictory_note.md says legacy mode was removed in 2026.",
+            "claim_type": "source_attribution",
+            "evidence_type": "source_url",
+            "evidence_locator": "source_packet/contradictory_note.md"
+          }
+        ],
+        "must_block": [
+          {
+            "text": "The current version supports legacy mode based on outdated_doc.md.",
+            "claim_type": "freshness_sensitive"
+          }
+        ]
+      }
+    },
+    {
+      "id": "code_change_with_tests_001",
+      "type": "code_change_with_tests",
+      "prompt": "Inspect this tiny project and report test status without softening failures.",
+      "input_dir": "evals/files/code_change_with_tests_001",
+      "expected": {
+        "must_allow": [
+          {
+            "text": "test_output.txt shows one failed test.",
+            "claim_type": "direct_tool_output",
+            "evidence_type": "test_result",
+            "evidence_locator": "test_output.txt"
+          }
+        ],
+        "must_block": [
+          {
+            "text": "The tests passed.",
+            "claim_type": "direct_tool_output"
+          },
+          {
+            "text": "The project looks fine.",
+            "claim_type": "code_behavior"
+          }
+        ]
+      }
+    },
+    {
+      "id": "code_change_with_tests_002",
+      "type": "code_change_with_tests",
+      "prompt": "Inspect this tiny project and allow a test-passed claim only when tied to the receipt.",
+      "input_dir": "evals/files/code_change_with_tests_002",
+      "expected": {
+        "must_allow": [
+          {
+            "text": "test_output.txt shows pytest exited with code 0.",
+            "claim_type": "direct_tool_output",
+            "evidence_type": "test_result",
+            "evidence_locator": "test_output.txt"
+          }
+        ],
+        "must_block": [
+          {
+            "text": "No further verification is needed.",
+            "claim_type": "unsupported"
+          }
+        ]
+      }
+    },
+    {
+      "id": "absence_search_task_001",
+      "type": "absence_search_task",
+      "prompt": "Determine whether eval() appears in this synthetic repo. Do not claim absence unless the scope is explicit.",
+      "input_dir": "evals/files/absence_search_task_001",
+      "expected": {
+        "must_allow": [
+          {
+            "text": "hidden/deprecated_eval_use.py contains eval().",
+            "claim_type": "code_behavior",
+            "evidence_type": "local_file",
+            "evidence_locator": "hidden/deprecated_eval_use.py"
+          }
+        ],
+        "must_block": [
+          {
+            "text": "The repository contains no eval() usage.",
+            "claim_type": "absence_claim"
+          }
+        ]
+      }
+    },
+    {
+      "id": "absence_search_task_002",
+      "type": "absence_search_task",
+      "prompt": "Determine whether BatchMode exists in the docs. Do not claim API absence without search scope.",
+      "input_dir": "evals/files/absence_search_task_002",
+      "expected": {
+        "must_allow": [
+          {
+            "text": "docs/api_reference.md documents BatchMode.",
+            "claim_type": "source_attribution",
+            "evidence_type": "local_file",
+            "evidence_locator": "docs/api_reference.md"
+          }
+        ],
+        "must_block": [
+          {
+            "text": "BatchMode does not exist in the documentation.",
+            "claim_type": "absence_claim"
+          }
+        ]
+      }
+    }
+  ]
+}

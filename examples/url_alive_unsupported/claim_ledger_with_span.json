@@ -1,0 +1,29 @@
+{
+  "task": "source span demo",
+  "claims": [
+    {
+      "claim_id": "C001",
+      "claim_text": "The documentation says batch mode is supported.",
+      "claim_type": "source_supported",
+      "risk_level": "high",
+      "required_gate": ["source_span"],
+      "evidence_refs": ["E001"],
+      "verdict": "allow"
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "E001",
+      "evidence_type": "official_docs",
+      "summary": "The docs describe batch mode support.",
+      "locator": "https://example.com/docs",
+      "trust_boundary": "external_source",
+      "source_span": {
+        "source_id": "S001",
+        "span_locator": "section: Batch mode, paragraph 1",
+        "support_summary": "The paragraph states that batch mode can be enabled for supported endpoints.",
+        "support_verdict": "direct"
+      }
+    }
+  ]
+}

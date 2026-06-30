@@ -1,0 +1,26 @@
+{
+  "category_column": "day",
+  "columns": [
+    "total_bill",
+    "tip",
+    "sex",
+    "smoker",
+    "day",
+    "time",
+    "size"
+  ],
+  "file": "tips.csv",
+  "null_counts": {
+    "day": 0,
+    "sex": 0,
+    "size": 0,
+    "smoker": 0,
+    "time": 0,
+    "tip": 0,
+    "total_bill": 0
+  },
+  "row_count": 244,
+  "sha256": "e54cc4d2ce1bff65d32ca60b3e4b802e06bde1d7e7caf6f796f6bf7370e863b0",
+  "top_category": "Sat",
+  "top_category_count": 87
+}

@@ -1,0 +1,13 @@
+{
+  "evidence": [
+    {
+      "evidence_id": "E_EXAMPLE",
+      "evidence_type": "external_source",
+      "trust_boundary": "external_source",
+      "channel_type": "official_docs",
+      "channel_verdict": "strong",
+      "independence_group": "example.com",
+      "source_support_verdict": "url_alive_but_unsupported"
+    }
+  ]
+}

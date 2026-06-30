@@ -1,0 +1,12 @@
+{
+  "claims": [
+    {
+      "claim_id": "C_OFFICIAL_ONLY",
+      "claim_text": "The official docs state that createClient accepts a timeout option.",
+      "claim_type": "source_attribution",
+      "risk": "high",
+      "task_profile": "code",
+      "evidence_refs": ["E_OFFICIAL"]
+    }
+  ]
+}

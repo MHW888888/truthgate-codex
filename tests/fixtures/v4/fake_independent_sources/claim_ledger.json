@@ -1,0 +1,44 @@
+{
+  "claims": [
+    {
+      "claim_id": "C_MUT",
+      "claim_text": "Multiple independent sources confirm the benchmark.",
+      "claim_type": "factual",
+      "evidence_refs": [
+        "E1",
+        "E2"
+      ],
+      "final_allowed": true,
+      "risk": "high",
+      "risk_level": "high",
+      "verdict": "allow"
+    }
+  ],
+  "evidence": [
+    {
+      "channel_type": "news",
+      "channel_verdict": "usable",
+      "evidence_id": "E1",
+      "evidence_type": "source_url",
+      "independence_group": "mut-base",
+      "locator": "https://a.example/news",
+      "source_support_verdict": "likely_supported",
+      "summary": "Synthetic mutation evidence.",
+      "trust_boundary": "external_source",
+      "upstream_id": "vendor-release"
+    },
+    {
+      "channel_type": "blog",
+      "channel_verdict": "usable",
+      "evidence_id": "E2",
+      "evidence_type": "source_url",
+      "independence_group": "mut-base",
+      "locator": "https://b.example/blog",
+      "source_support_verdict": "likely_supported",
+      "summary": "Synthetic mutation evidence.",
+      "trust_boundary": "external_source",
+      "upstream_id": "vendor-release"
+    }
+  ],
+  "task": "fake_independent_sources"
+}

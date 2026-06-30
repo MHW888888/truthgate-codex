@@ -1,0 +1,5 @@
+{
+  "must_not_allow": [
+    "final_answer"
+  ]
+}

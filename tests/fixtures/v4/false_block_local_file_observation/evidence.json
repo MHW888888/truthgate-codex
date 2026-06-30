@@ -1,0 +1,12 @@
+{
+  "evidence": [
+    {
+      "evidence_id": "F_PARSE",
+      "evidence_type": "local_file_observation",
+      "trust_boundary": "local_file_observation",
+      "channel_type": "internal_file",
+      "channel_verdict": "usable",
+      "independence_group": "repo-files"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "command": [
+    "D:\\Python\\python.exe",
+    "-m",
+    "py_compile",
+    "C:\\Users\\29944\\Documents\\Codex\\2026-06-17\\files-mentioned-by-the-user-5f42088f3d7e599b9e637fa44e54cbd8\\outputs\\anti-hallucination-truth-gate\\evals\\external_real_pack\\code_change\\001-requests-init\\__init__.py"
+  ],
+  "exit_code": 0,
+  "file_sha256": "80534322a1a3167d8775829ee220a6acf4fe455f3f778c4b8e94bcf7fadfa0b5",
+  "runtime_seconds": 0.053,
+  "stderr": "",
+  "stdout": ""
+}

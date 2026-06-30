@@ -1,0 +1,12 @@
+{
+  "claims": [
+    {
+      "claim_id": "C_WEAK",
+      "claim_text": "The package is safe for production use.",
+      "claim_type": "factual",
+      "risk": "high",
+      "task_profile": "research",
+      "evidence_refs": ["E_BLOG"]
+    }
+  ]
+}

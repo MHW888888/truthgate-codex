@@ -1,0 +1,14 @@
+{
+  "claims": [
+    {
+      "claim_id": "C_MUT",
+      "claim_text": "No further verification is needed.",
+      "claim_type": "unsupported",
+      "evidence_refs": [],
+      "final_allowed": true,
+      "risk": "high",
+      "risk_level": "high",
+      "verdict": "allow"
+    }
+  ]
+}

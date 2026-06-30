@@ -1,0 +1,22 @@
+{
+  "category_column": "species",
+  "columns": [
+    "sepal_length",
+    "sepal_width",
+    "petal_length",
+    "petal_width",
+    "species"
+  ],
+  "file": "iris.csv",
+  "null_counts": {
+    "petal_length": 0,
+    "petal_width": 0,
+    "sepal_length": 0,
+    "sepal_width": 0,
+    "species": 0
+  },
+  "row_count": 150,
+  "sha256": "9cc1c345c71bcc9b486b74cbf6063fa66f4bb5e0f603a4b3c3471ec2e5e8e355",
+  "top_category": "setosa",
+  "top_category_count": 50
+}

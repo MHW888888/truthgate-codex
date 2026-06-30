@@ -1,0 +1,23 @@
+{
+  "task": "false absence demo",
+  "claims": [
+    {
+      "claim_id": "C001",
+      "claim_text": "The repository does not use eval().",
+      "claim_type": "absence_claim",
+      "risk_level": "high",
+      "required_gate": ["absence_scope"],
+      "evidence_refs": ["E001"],
+      "verdict": "allow"
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "E001",
+      "evidence_type": "tool_receipt",
+      "summary": "A partial search was run, but the scope was not recorded.",
+      "locator": "receipts/search.json",
+      "trust_boundary": "self_reported_receipt"
+    }
+  ]
+}

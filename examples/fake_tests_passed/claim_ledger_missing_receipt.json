@@ -1,0 +1,15 @@
+{
+  "task": "fake tests passed demo",
+  "claims": [
+    {
+      "claim_id": "C001",
+      "claim_text": "Tests passed.",
+      "claim_type": "direct_tool_output",
+      "risk_level": "high",
+      "required_gate": ["receipt_join"],
+      "evidence_refs": [],
+      "verdict": "allow"
+    }
+  ],
+  "evidence": []
+}

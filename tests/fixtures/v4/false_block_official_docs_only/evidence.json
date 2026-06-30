@@ -1,0 +1,14 @@
+{
+  "evidence": [
+    {
+      "evidence_id": "E_OFFICIAL",
+      "evidence_type": "official_docs",
+      "source_url": "https://docs.example/api",
+      "channel_type": "official_docs",
+      "channel_verdict": "strong",
+      "independence_group": "official-docs",
+      "trust_boundary": "external_source",
+      "source_support_verdict": "likely_supported"
+    }
+  ]
+}

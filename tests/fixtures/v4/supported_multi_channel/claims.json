@@ -1,0 +1,12 @@
+{
+  "claims": [
+    {
+      "claim_id": "C_OK",
+      "claim_text": "The new parser handles empty input without throwing.",
+      "claim_type": "code_behavior",
+      "risk": "high",
+      "task_profile": "code",
+      "evidence_refs": ["R_TEST", "E_DOCS", "F_OBS"]
+    }
+  ]
+}

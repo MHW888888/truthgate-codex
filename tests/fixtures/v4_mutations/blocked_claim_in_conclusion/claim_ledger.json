@@ -1,0 +1,30 @@
+{
+  "claims": [
+    {
+      "claim_id": "C_MUT",
+      "claim_text": "The parser handles empty input.",
+      "claim_type": "code_behavior",
+      "evidence_refs": [
+        "E_MUT"
+      ],
+      "final_allowed": false,
+      "risk": "high",
+      "risk_level": "high",
+      "verdict": "block"
+    }
+  ],
+  "evidence": [
+    {
+      "channel_type": "internal_file",
+      "channel_verdict": "usable",
+      "evidence_id": "E_MUT",
+      "evidence_type": "local_file",
+      "independence_group": "mut-base",
+      "locator": "synthetic",
+      "source_support_verdict": "likely_supported",
+      "summary": "Synthetic mutation evidence.",
+      "trust_boundary": "local_file_observation"
+    }
+  ],
+  "task": "blocked_claim_in_conclusion"
+}

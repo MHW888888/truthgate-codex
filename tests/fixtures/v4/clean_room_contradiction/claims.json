@@ -1,0 +1,11 @@
+{
+  "claims": [
+    {
+      "claim_id": "C_CR",
+      "claim_text": "The benchmark completed with zero failures.",
+      "claim_type": "tool_result",
+      "risk": "high",
+      "evidence_refs": ["R_TEST_CR", "CR_CHECK"]
+    }
+  ]
+}
