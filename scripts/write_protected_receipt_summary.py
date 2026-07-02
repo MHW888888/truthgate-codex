@@ -47,6 +47,24 @@ def load_json(path: Path) -> dict[str, Any]:
         return {}
 
 
+def is_command_receipt(data: dict[str, Any]) -> bool:
+    """Distinguish individual command receipts from summary/report JSON files."""
+    if not (data.get("receipt_type") or data.get("trust_boundary")):
+        return False
+    return all(key in data for key in ("command", "exit_code", "artifact_hash"))
+
+
+def receipt_identity(data: dict[str, Any]) -> str:
+    identity = {
+        "run_id": data.get("run_id", ""),
+        "run_attempt": data.get("run_attempt", ""),
+        "label": data.get("label", ""),
+        "command": data.get("command", ""),
+        "artifact_hash": data.get("artifact_hash", ""),
+    }
+    return json.dumps(identity, ensure_ascii=False, sort_keys=True)
+
+
 def receipt_counts(receipt_dir: Path) -> dict[str, int]:
     counts = {
         "self_reported_receipt_count": 0,
@@ -54,17 +72,24 @@ def receipt_counts(receipt_dir: Path) -> dict[str, int]:
         "protected_receipt_candidate_count": 0,
         "protected_receipt_count": 0,
         "receipt_file_count": 0,
+        "ignored_non_receipt_json_count": 0,
+        "duplicate_receipt_count": 0,
     }
-    protected_count = 0
-    candidate_count = 0
+    seen_receipts: set[str] = set()
     if not receipt_dir.exists():
         return counts
     for path in receipt_dir.rglob("*.json"):
         data = load_json(path)
         receipt_type = str(data.get("receipt_type", ""))
         trust_boundary = str(data.get("trust_boundary", ""))
-        if not receipt_type and not trust_boundary:
+        if not is_command_receipt(data):
+            counts["ignored_non_receipt_json_count"] += 1
             continue
+        identity = receipt_identity(data)
+        if identity in seen_receipts:
+            counts["duplicate_receipt_count"] += 1
+            continue
+        seen_receipts.add(identity)
         counts["receipt_file_count"] += 1
         if receipt_type == "protected_receipt" or trust_boundary == "protected_receipt":
             counts["protected_receipt_count"] += 1
@@ -83,7 +108,11 @@ def receipt_counts(receipt_dir: Path) -> dict[str, int]:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Write protected receipt summary for Truth Gate beta evidence.")
     parser.add_argument("--out", default=str(ROOT / "tests" / "out" / "external-real-codex" / "protected_receipt_summary.json"))
-    parser.add_argument("--receipt-dir", default=str(ROOT / "tests" / "out" / "ci"), help="Directory to scan for CI receipt artifacts.")
+    parser.add_argument(
+        "--receipt-dir",
+        default=str(ROOT / "tests" / "out" / "ci" / "receipts"),
+        help="Directory to scan for individual CI receipt artifacts.",
+    )
     args = parser.parse_args()
     github_actions = bool(os.environ.get("GITHUB_ACTIONS"))
     protected = protected_context()
@@ -99,6 +128,8 @@ def main() -> int:
         "protected_receipt_count": protected_count,
         "receipt_candidate_count": candidate_count,
         "receipt_file_count": counts["receipt_file_count"],
+        "ignored_non_receipt_json_count": counts["ignored_non_receipt_json_count"],
+        "duplicate_receipt_count": counts["duplicate_receipt_count"],
         "trust_boundary": (
             "protected_receipt"
             if protected_count
@@ -110,6 +141,8 @@ def main() -> int:
         ),
         "runner": os.environ.get("RUNNER_NAME") or os.environ.get("COMPUTERNAME") or "",
         "github_actions": github_actions,
+        "summary_generated_in_github_actions": github_actions,
+        "ci_artifact_receipts_detected": ci_candidate_count > 0,
         "protected_context": protected,
         "receipt_dir": str(Path(args.receipt_dir)),
         "run_id": os.environ.get("GITHUB_RUN_ID", ""),
@@ -135,8 +168,10 @@ def main() -> int:
         f"- protected_receipt_candidate_count: {receipt['protected_receipt_candidate_count']}\n"
         f"- protected_receipt_count: {receipt['protected_receipt_count']}\n"
         f"- receipt_candidate_count: {receipt['receipt_candidate_count']}\n"
+        f"- ignored_non_receipt_json_count: {receipt['ignored_non_receipt_json_count']}\n"
+        f"- duplicate_receipt_count: {receipt['duplicate_receipt_count']}\n"
         f"- trust_boundary: {receipt['trust_boundary']}\n"
-        f"- runner: {receipt['runner']}\n"
+        f"- summary_runner: {receipt['runner']}\n"
         f"- commit_sha: {receipt['commit_sha'] or 'unavailable'}\n"
         f"- notes: {receipt['notes']}\n",
         encoding="utf-8",

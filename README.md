@@ -6,14 +6,14 @@ TruthGate Codex prevents unsupported high-risk claims from entering Codex final 
 
 It does not eliminate hallucinations. It turns Codex hallucination risk into auditable engineering artifacts: claims, receipts, source spans, data replays, absence scopes, and final-answer gates.
 
-**Status:** `v0.4.5-alpha` · Productized alpha · CI-ready · CI evidence pending  
+**Status:** `v0.5.0-beta-candidate` · CI receipt candidate backed · not stable · protected receipt not yet established
 **Unofficial project. Not affiliated with OpenAI.**
 
 **面向 Codex agent 的证据绑定输出防火墙。**
 
 TruthGate Codex 不承诺“消灭幻觉”。它阻止未绑定证据的高风险结论进入 Codex 最终答案，并把风险转成可审计、可阻断、可复盘的工程产物。
 
-**当前状态：** `v0.4.5-alpha` · productized alpha · CI-ready · CI evidence pending  
+**当前状态：** `v0.5.0-beta-candidate` · CI receipt candidate backed · not stable · protected receipt not yet established
 **非官方项目，与 OpenAI 无隶属关系。**
 
 ## Core Rules / 核心规则
@@ -238,22 +238,22 @@ $truth-gate
 | Codex-exec pack / Codex-exec 任务包 | Productized alpha complete | 15/15 baseline and 15/15 with-gate pairs completed locally. |
 | Structured review / 结构化复核 | Alpha evidence complete | 12/15 Codex-structured reviews are complete; not external human attestations. |
 | Failure challenge pack / 失败挑战集 | Passing scripted stress test | 20 scripted failure-mode tasks expose 16 baseline unsupported high-risk claims; with-gate keeps unsupported high-risk claims at 0. |
-| CI receipts / CI 回执 | Candidate path ready | Local state still has `ci_receipt_candidate_count = 0` and `protected_receipt_count = 0`. |
+| CI receipts / CI 回执 | CI receipt candidate backed | Real GitHub Actions artifacts produced 9 command receipts; `protected_receipt_count = 0`. |
 
 Decision boundary:
 
 决策边界：
 
 ```text
-Current: keep_v4_4_productized_alpha
-Beta candidate requires: ci_receipt_candidate_count >= 5 from real GitHub Actions artifacts
-Stable requires: a stronger protected receipt boundary
+Current: promote_to_v4_5_beta_candidate
+Beta candidate evidence: ci_receipt_candidate_count = 9 from real GitHub Actions command receipts
+Stable still requires a stronger protected receipt boundary
 ```
 
 ```text
-当前：keep_v4_4_productized_alpha
-Beta candidate 需要：真实 GitHub Actions artifacts 产生 ci_receipt_candidate_count >= 5
-Stable 需要：更强的 protected receipt 信任边界
+当前：promote_to_v4_5_beta_candidate
+Beta candidate 证据：真实 GitHub Actions 命令回执产生 ci_receipt_candidate_count = 9
+Stable 仍需要更强的 protected receipt 信任边界
 ```
 
 ## CI Evidence Path
@@ -311,7 +311,7 @@ Do not fabricate CI receipts locally. Local receipts remain `self_reported_recei
 ## 当前限制
 
 - This is not a hallucination eliminator.
-- This is not beta, stable, or production-ready.
+- This is a beta candidate, not stable or production-ready.
 - Local receipts are useful review artifacts, not protected proof.
 - Ordinary GitHub Actions artifacts are `ci_receipt_candidate` evidence, not `protected_receipt`.
 - Source span checks are deterministic schema checks, not full natural-language entailment.
@@ -319,7 +319,7 @@ Do not fabricate CI receipts locally. Local receipts remain `self_reported_recei
 - Strict mode should not be used for every low-risk explanation.
 
 - 它不是幻觉消除器。
-- 它不是 beta、stable 或 production-ready。
+- 它是 beta candidate，但不是 stable 或 production-ready。
 - 本地 receipt 是有用的复核产物，但不是受保护证明。
 - 普通 GitHub Actions artifacts 是 `ci_receipt_candidate` 证据，不是 `protected_receipt`。
 - Source span 检查是确定性 schema 检查，不是完整自然语言蕴含证明。
@@ -335,8 +335,8 @@ Current:
 当前：
 
 ```text
-v0.4.5-alpha
-Productized alpha, CI-ready, CI evidence pending
+v0.5.0-beta-candidate
+CI receipt candidate backed, not stable, protected receipt not yet established
 ```
 
 Next:
@@ -344,8 +344,8 @@ Next:
 下一步：
 
 ```text
-v0.5.0-beta-candidate
-Requires ci_receipt_candidate_count >= 5
+v0.6.0-planned
+TruthGate Runtime Shell
 ```
 
 Later:
@@ -374,8 +374,8 @@ Initial issues:
 - Project name / 项目名: **TruthGate Codex**
 - Repository slug / 仓库名: `truthgate-codex`
 - Description / 描述: Evidence-bound output firewall for Codex agents.
-- Release now / 当前发布: `v0.4.5-alpha`
-- Next candidate / 下一候选: `v0.5.0-beta-candidate` after CI receipt candidates materialize.
+- Release now / 当前发布: `v0.5.0-beta-candidate`
+- Next planned line / 下一规划方向: `v0.6.0-planned` TruthGate Runtime Shell.
 
 Recommended topics:
 

@@ -2,38 +2,36 @@
 
 # 路线图
 
-TruthGate Codex v0.4.5-alpha is a Codex-native skill and audit sidecar. The next major step is not to add more gates. The next step is to define the runtime boundary.
+TruthGate Codex v0.5.0-beta-candidate is a Codex-native skill and audit sidecar backed by CI receipt candidates. The next major step is not to add more gates. The next step is to define the runtime boundary.
 
-TruthGate Codex v0.4.5-alpha 当前是一个 Codex-native skill 和审计侧车。下一次主要跃迁不是继续增加 gate，而是定义 Runtime 边界。
+TruthGate Codex v0.5.0-beta-candidate 当前是一个已有 CI receipt candidate 支撑的 Codex-native skill 和审计侧车。下一次主要跃迁不是继续增加 gate，而是定义 Runtime 边界。
 
 > We are not adding more gates until the runtime boundary is defined.
 >
 > 在 Runtime 边界定义清楚之前，不再继续增加 Gate。
 
-## Current: v0.4.5-alpha
+## Current: v0.5.0-beta-candidate
 
-## 当前：v0.4.5-alpha
+## 当前：v0.5.0-beta-candidate
 
 ```text
-TruthGate Codex v0.4.5-alpha
-Productized alpha
-CI-ready
-CI evidence pending
-local release-ready
-not yet public-released
-Not beta
+TruthGate Codex v0.5.0-beta-candidate
+Public released
+CI receipt candidate backed
+ci_receipt_candidate_count = 9
+protected_receipt_count = 0
 Not stable
+Protected receipt not yet established
 ```
 
 ```text
-TruthGate Codex v0.4.5-alpha
-产品化 alpha
-CI-ready
-CI 证据待生成
-本地 release-ready
-尚未 public-released
-不是 beta
+TruthGate Codex v0.5.0-beta-candidate
+已公开发布
+已有 CI receipt candidate 支撑
+ci_receipt_candidate_count = 9
+protected_receipt_count = 0
 不是 stable
+protected receipt 尚未建立
 ```
 
 Current capabilities:
@@ -64,17 +62,15 @@ Current release discipline:
 
 当前发布纪律：
 
-- Do not claim beta.
 - Do not claim stable.
 - Do not claim hallucination elimination.
 - Do not claim protected receipt support.
-- Keep `CI evidence pending` until real GitHub Actions artifacts produce CI receipt candidates.
+- Keep `not stable` until a stronger protected receipt boundary exists.
 
-- 不声称 beta。
 - 不声称 stable。
 - 不声称消灭幻觉。
 - 不声称 protected receipt 支持。
-- 在真实 GitHub Actions artifacts 产生 CI receipt candidates 之前，保持 `CI evidence pending`。
+- 已有真实 GitHub Actions artifacts 产生 CI receipt candidates；在更强 protected receipt boundary 建立前，继续保持 `not stable`。
 
 ## v0.5: TruthGate CLI + Runtime Shell
 

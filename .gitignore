@@ -14,6 +14,9 @@ env/
 Thumbs.db
 .idea/
 .vscode/
+*.swp
+*.swo
+*.swn
 
 # Local-only CI artifact downloads
 tests/out/

@@ -11,7 +11,7 @@ Use this only after a public repository exists. Keep the wording restrained.
 ## 英文短帖
 
 ```text
-I am soft-launching TruthGate Codex v0.4.5-alpha.
+I am soft-launching TruthGate Codex v0.5.0-beta-candidate.
 
 It is an unofficial evidence-bound output firewall for Codex agents.
 
@@ -25,7 +25,7 @@ No span, no citation claim.
 No replay, no data conclusion.
 No protected run, no trusted test result.
 
-Current status: productized alpha, CI-ready, CI evidence pending.
+Current status: CI receipt candidate backed, not stable, protected receipt not yet established.
 
 Looking for feedback from Codex CLI users, agent builders, and developers working on AI coding reliability.
 ```
@@ -35,7 +35,7 @@ Looking for feedback from Codex CLI users, agent builders, and developers workin
 ## Chinese Short Post
 
 ```text
-我准备 soft launch 一个小工具：TruthGate Codex v0.4.5-alpha。
+我准备 soft launch 一个小工具：TruthGate Codex v0.5.0-beta-candidate。
 
 它是一个面向 Codex agent 的证据绑定输出防火墙。
 
@@ -49,7 +49,7 @@ Looking for feedback from Codex CLI users, agent builders, and developers workin
 不能复算，不准报数据结论。
 没有受保护运行，不准当强证据。
 
-当前状态：productized alpha，CI-ready，CI evidence pending。
+当前状态：CI receipt candidate backed，不是 stable，protected receipt 尚未建立。
 
 欢迎 Codex CLI 用户、agent builder、AI coding reliability 方向的开发者试用和反馈。
 ```
@@ -59,7 +59,7 @@ Looking for feedback from Codex CLI users, agent builders, and developers workin
 ## 英中双语 LinkedIn / X 版本
 
 ```text
-Soft-launching TruthGate Codex v0.4.5-alpha.
+Soft-launching TruthGate Codex v0.5.0-beta-candidate.
 
 TruthGate Codex is an unofficial evidence-bound output firewall for Codex agents.
 
@@ -71,15 +71,15 @@ It does not eliminate hallucinations. It blocks unsupported high-risk claims fro
 - No replay, no data conclusion.
 - No protected run, no trusted test result.
 
-Status: productized alpha, CI-ready, CI evidence pending.
+Status: CI receipt candidate backed, not stable, protected receipt not yet established.
 
-我正在 soft launch TruthGate Codex v0.4.5-alpha。
+我正在 soft launch TruthGate Codex v0.5.0-beta-candidate。
 
 它是一个面向 Codex agent 的证据绑定输出防火墙。
 
 它不承诺消灭幻觉，而是阻止未绑定证据的高风险结论进入最终答案。
 
-当前状态：productized alpha，CI-ready，CI evidence pending。
+当前状态：CI receipt candidate backed，不是 stable，protected receipt 尚未建立。
 ```
 
 ## Later Show HN Draft
@@ -99,7 +99,7 @@ TruthGate Codex decomposes final outputs into claims, routes them through eviden
 
 It is not a hallucination eliminator. It is an audit sidecar for Codex-style workflows.
 
-Current status: alpha. CI receipt candidates are supported; protected receipts are not yet claimed.
+Current status: beta candidate. CI receipt candidates are backed by real GitHub Actions artifacts; protected receipts are not yet claimed.
 ```
 
 ## Claims To Avoid

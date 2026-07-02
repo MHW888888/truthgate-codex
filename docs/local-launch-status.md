@@ -1,6 +1,10 @@
-# Local Launch Status
+# Historical Local Launch Status
 
-# 本地发布状态
+# 历史本地发布状态
+
+This file records the pre-public alpha handoff state. It is superseded by the current public release state in `README.md` and `docs/roadmap.md`.
+
+本文档记录公开发布前的 alpha 交接状态。当前公开发布状态以 `README.md` 和 `docs/roadmap.md` 为准。
 
 ## Current Label
 

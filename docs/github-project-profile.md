@@ -103,12 +103,12 @@ audit
 Current release / 当前发布：
 
 ```text
-v0.4.5-alpha
-productized alpha, CI evidence pending
-产品化 alpha，CI 证据待生成
+v0.5.0-beta-candidate
+CI receipt candidate backed, not stable, protected receipt not yet established
+已有 CI receipt candidate 支撑，不是 stable，protected receipt 尚未建立
 ```
 
-Next beta candidate / 下一 beta candidate：
+Current beta candidate / 当前 beta candidate：
 
 ```text
 v0.5.0-beta-candidate
@@ -144,10 +144,10 @@ requires protected receipt boundary
 ## Current Blocker / 当前 Blocker
 
 ```text
-ci_receipt_candidate_count = 0
-blocker = ci_receipt_candidate_5
-decision = keep_v4_4_productized_alpha
+ci_receipt_candidate_count = 9
+blocker = protected_receipt_5_for_stable
+decision = promote_to_v4_5_beta_candidate
 ```
 
-The next meaningful step must happen in a real GitHub Actions run.  
-下一步有意义的推进必须发生在真实 GitHub Actions run 中。
+The next meaningful step is a stronger protected receipt boundary for stable, not another local receipt simulation.
+下一步有意义的推进是为 stable 建立更强 protected receipt 边界，而不是继续本地模拟 receipt。
